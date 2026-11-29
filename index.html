@@ -1,1 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingo Gece – İngilizce Öğren</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d24;--bg2:#1c1440;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--tx:#f4f0ff;--mu:#a99fd0;--ac:#ffc857;--ac2:#7c5cff;--ok:#4ee3a0;--no:#ff6b8b}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,#3b238f66,transparent),radial-gradient(700px 500px at -10% 110%,#ff5f9a33,transparent),var(--bg);padding-bottom:84px}
+h1,h2,.big{font-family:Fraunces,Georgia,serif}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(10px)}
+.btn{background:linear-gradient(135deg,var(--ac2),#c04bff);border:0;border-radius:14px;padding:12px 18px;font-weight:800;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn.g{background:var(--card);border:1px solid var(--line)}.btn.y{background:var(--ac);color:#2a1a00}
+input{width:100%;background:#0003;border:1px solid var(--line);border-radius:14px;padding:13px;margin:6px 0;outline:0}input:focus{border-color:var(--ac)}
+.hide{display:none!important}
+/* auth */
+#auth{min-height:100vh;display:flex;align-items:center}
+#auth h1{font-size:44px;line-height:1.05;margin-bottom:8px}
+.tabs2{display:flex;gap:8px;margin:16px 0 8px}.tabs2 .btn{flex:1}
+.err{color:var(--no);font-size:14px;min-height:20px}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#120d24ee;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px);z-index:5}
+nav button{background:none;border:0;color:var(--mu);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 6px}
+nav button span{font-size:20px}nav button.on{color:var(--ac)}
+/* cards */
+.stage{height:330px;position:relative;margin:10px 0;perspective:900px}
+.fc{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none}
+.fc .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border:1px solid var(--line)}
+.f1{background:linear-gradient(150deg,#3d2a96,#7c3bd1 60%,#c04bff)}
+.f2{background:linear-gradient(150deg,#ff8a5c,#ff5f9a);transform:rotateY(180deg)}
+.big{font-size:42px;font-weight:800}.ex{margin-top:14px;opacity:.9;font-style:italic}
+.hint{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;margin:4px 6px}
+.row{display:flex;gap:10px;margin-top:10px}.row .btn{flex:1}
+.bar{height:8px;background:#fff2;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#ff5f9a);transition:width .4s}
+/* games */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:44px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-weight:800;cursor:pointer}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px}
+.good{border-color:var(--ok)!important;color:var(--ok)}.bad{border-color:var(--no)!important}
+.msg{min-height:24px;font-weight:800;margin-top:8px}
+/* lists */
+.li{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.li.me{background:#ffc85722;border-radius:12px;padding:11px 10px}.li b{flex:1}.rk{width:28px;font-family:Fraunces;font-weight:800;color:var(--ac)}
+.pct{font-size:56px;color:var(--ac);font-weight:800}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.chart i{display:block;background:linear-gradient(var(--ac2),#c04bff);border-radius:8px 8px 0 0;min-height:3px;margin-bottom:4px}
+.story p{line-height:1.7;margin:6px 0;padding:4px 8px;border-radius:10px;color:var(--mu)}.story p.on{background:#ffc85722;color:var(--tx)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
 
+<section id="auth"><div class="wrap" style="width:100%">
+  <h1>Lingo Gece</h1>
+  <p style="color:var(--mu)">Her gün birkaç kelime, bir ay sonra yeni bir sen.</p>
+  <div class="glass" style="margin-top:20px">
+    <div class="tabs2"><button class="btn" id="tl">Giriş yap</button><button class="btn g" id="tr">Kayıt ol</button></div>
+    <input id="u" placeholder="Kullanıcı adı" autocomplete="username">
+    <input id="e" class="hide" type="email" placeholder="E-posta (isteğe bağlı)">
+    <input id="p" type="password" placeholder="Şifre" autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <button class="btn y" style="width:100%" id="go">Giriş yap</button>
+  </div>
+</div></section>
+
+<main id="app" class="hide"><div class="wrap">
+  <div class="top"><div><div style="color:var(--mu);font-size:13px">Merhaba</div><h2 id="hi"></h2></div>
+  <div style="display:flex;gap:6px"><span class="chip" id="stk">🔥 0</span><span class="chip" id="xp">⭐ 0</span><button class="chip" id="out" style="cursor:pointer">Çıkış</button></div></div>
+
+  <div id="v-cards">
+    <div class="glass"><div style="display:flex;justify-content:space-between"><b>Bugünkü hedef</b><span id="gl">0/10</span></div><div class="bar"><i id="gb"></i></div></div>
+    <div class="stage" id="stage"></div>
+    <div class="hint"><span>← Tekrar göster</span><span>Dokun: çevir</span><span>Biliyorum →</span></div>
+    <div class="row"><button class="btn g" id="no">✗ Tekrar</button><button class="btn g" id="sp">🔊</button><button class="btn y" id="yes">✓ Biliyorum</button></div>
+    <p style="text-align:center;color:var(--mu);margin-top:12px" id="prog"></p>
+  </div>
+
+  <div id="v-write" class="hide glass"><h2>Kelimeyi yaz</h2><p style="color:var(--mu)">Türkçesi verilen kelimenin İngilizcesini yaz.</p>
+    <div class="big" id="wq" style="margin:18px 0;text-align:center"></div><input id="wa" placeholder="İngilizcesi..." autocomplete="off" autocapitalize="off">
+    <div class="msg" id="wm"></div><div class="row"><button class="btn g" id="wh">İpucu</button><button class="btn y" id="wc">Kontrol et</button></div></div>
+
+  <div id="v-sent" class="hide glass"><h2>Cümle kur</h2><p style="color:var(--mu)">Kelimelere dokunarak doğru sıraya diz.</p>
+    <p id="sq" style="margin-top:10px;font-weight:800"></p><div class="slot" id="slot"></div><div class="chips" id="pool"></div>
+    <div class="msg" id="sm"></div><div class="row"><button class="btn g" id="sr">Sıfırla</button><button class="btn y" id="sn">Sonraki</button></div></div>
+
+  <div id="v-rank" class="hide"><div class="glass"><h2>Sıralama</h2><div class="row"><button class="btn" data-r="d">Günlük</button><button class="btn g" data-r="w">Haftalık</button><button class="btn g" data-r="m">Aylık</button></div><div id="rl" style="margin-top:10px"></div></div></div>
+
+  <div id="v-stat" class="hide"><div class="glass" style="text-align:center"><div style="color:var(--mu)">Bugün diğer öğrencilerin</div><div class="pct" id="pc">%0</div><div id="pt" style="color:var(--mu)"></div></div>
+    <div class="glass" style="margin-top:12px"><b>Son 7 gün</b><div class="chart" id="ch"></div></div>
+    <div class="glass" style="margin-top:12px"><b id="tot"></b><div class="bar"><i id="tb"></i></div><div id="mo" style="color:var(--mu);font-size:14px"></div></div></div>
+
+  <div id="v-book" class="hide glass"><h2>Sesli kitap</h2><p style="color:var(--mu)">İngilizce hikâyeyi dinle, cümleler okundukça vurgulanır.</p>
+    <div class="row"><select id="bs" class="btn g" style="flex:2"></select><select id="bsp" class="btn g"><option value=".7">0.7x</option><option value=".9" selected>0.9x</option><option value="1.1">1.1x</option></select></div>
+    <div class="row"><button class="btn y" id="bp">▶ Oynat</button><button class="btn g" id="bx">■ Durdur</button></div><div class="story" id="st" style="margin-top:12px"></div></div>
+</div>
+<nav id="nav"></nav></main>
+
+<script>
+const W=`apple|elma|I eat an apple every day.
+book|kitap|This book is very interesting.
+water|su|Please drink more water.
+house|ev|Our house is near the sea.
+friend|arkadaş|She is my best friend.
+happy|mutlu|I am happy to see you.
+school|okul|The children go to school.
+time|zaman|We have no time today.
+food|yemek|The food smells great.
+work|çalışmak|I work from home.
+family|aile|My family lives in Izmir.
+city|şehir|This city never sleeps.
+dream|rüya|I had a strange dream.
+learn|öğrenmek|We learn new words daily.
+travel|seyahat etmek|I love to travel alone.
+language|dil|English is a global language.
+morning|sabah|I run every morning.
+night|gece|The night was very quiet.
+street|sokak|The street is full of people.
+window|pencere|Open the window, please.
+bridge|köprü|We crossed the old bridge.
+garden|bahçe|She grows roses in the garden.
+market|pazar|I buy fruit at the market.
+music|müzik|Music makes me calm.
+smile|gülümsemek|You should smile more.
+strong|güçlü|He is a strong man.
+quick|hızlı|Take a quick break.
+careful|dikkatli|Be careful on the road.
+future|gelecek|The future looks bright.
+memory|hafıza|I have a good memory.
+journey|yolculuk|The journey took three hours.
+weather|hava durumu|The weather is lovely today.
+kitchen|mutfak|Mom is in the kitchen.
+doctor|doktor|I need to see a doctor.
+heavy|ağır|This bag is too heavy.
+borrow|ödünç almak|Can I borrow your pen?
+forget|unutmak|Don't forget your keys.
+choose|seçmek|You can choose any color.
+believe|inanmak|I believe in you.
+create|yaratmak|Artists create beautiful things.`.split("\n").map(l=>{const[a,b,c]=l.split("|");return{en:a,tr:b,ex:c}});
+const STORIES={"Küçük Fener":"Mia lived in a small town by the sea. Every night, she climbed the hill and lit an old lantern. The fishermen saw the light and found their way home. One night, a storm came. Mia was afraid, but she kept the lantern burning. In the morning, all the boats were safe.","Kayıp Anahtar":"Tom lost his key on Monday. He looked in the kitchen and in the garden. His friend asked, where did you go yesterday? Tom remembered the market. He ran there quickly. The old seller smiled and gave him the key.","Güzel Bir Gün":"Today is a lovely day. The sun is bright and the sky is blue. Anna walks to the park with her dog. They meet some friends and play music. Later, they eat lunch under a big tree. It is a perfect day."};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.toISOString().slice(0,10)};
+const DB={get:(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+let users=DB.get("lg_users",{}),me=null,P=null,mode="login";
+const save=()=>DB.set("lg_u_"+me,P);
+
+// AUTH
+function setMode(m){mode=m;$("#tl").className="btn"+(m=="login"?"":" g");$("#tr").className="btn"+(m=="reg"?"":" g");$("#e").classList.toggle("hide",m=="login");$("#go").textContent=m=="login"?"Giriş yap":"Kayıt ol";$("#err").textContent=""}
+$("#tl").onclick=()=>setMode("login");$("#tr").onclick=()=>setMode("reg");
+$("#go").onclick=async()=>{const u=$("#u").value.trim(),p=$("#p").value;
+ if(u.length<3||p.length<4)return $("#err").textContent="Kullanıcı adı en az 3, şifre en az 4 karakter olmalı.";
+ const h=await sha(p);
+ if(mode=="reg"){if(users[u])return $("#err").textContent="Bu kullanıcı adı alınmış. Başka bir ad dene.";users[u]={h,email:$("#e").value.trim()};DB.set("lg_users",users)}
+ else if(!users[u]||users[u].h!==h)return $("#err").textContent="Kullanıcı adı veya şifre hatalı.";
+ DB.set("lg_session",u);start(u)};
+$("#out").onclick=()=>{DB.set("lg_session",null);speechSynthesis.cancel();location.reload()};
+
+function start(u){me=u;P=DB.get("lg_u_"+u,{known:[],log:{},xp:0,goal:10,wi:0});
+ $("#auth").classList.add("hide");$("#app").classList.remove("hide");$("#hi").textContent=u;
+ nav();card();head();rank("d");stats();}
+function head(){const c=P.log[today()]||0;$("#xp").textContent="⭐ "+P.xp;let s=0;while(P.log[today(s)]||(s==0&&!P.log[today()]&&s++<1&&false))s++;let k=0;for(let i=P.log[today()]?0:1;P.log[today(i)];i++)k++;$("#stk").textContent="🔥 "+k;$("#gl").textContent=c+"/"+P.goal;$("#gb").style.width=Math.min(100,c/P.goal*100)+"%"}
+function add(n=1,xp=10){P.log[today()]=(P.log[today()]||0)+n;P.xp+=xp*n;save();head();stats();rank(curR)}
+
+// NAV
+const V=[["cards","🃏","Kartlar"],["write","⌨️","Yaz"],["sent","🧩","Cümle"],["rank","🏆","Sıra"],["stat","📊","İstatistik"],["book","🎧","Dinle"]];
+function nav(){$("#nav").innerHTML=V.map(v=>`<button data-v="${v[0]}"><span>${v[1]}</span>${v[2]}</button>`).join("");
+ $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));show("cards")}
+function show(v){V.forEach(x=>$("#v-"+x[0]).classList.toggle("hide",x[0]!=v));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="rank")rank(curR);if(v=="stat")stats();if(v=="write")wnext();if(v=="sent"&&!sw)snext()}
+const speak=(t,r=.9,end)=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r;if(end)u.onend=end;speechSynthesis.speak(u)};
+const pend=()=>W.filter(w=>!P.known.includes(w.en));
+
+// FLASHCARDS
+let cur=null;
+function card(){const p=pend();$("#prog").textContent=`${P.known.length} / ${W.length} kelime öğrenildi`;
+ if(!p.length){$("#stage").innerHTML=`<div class="glass" style="margin-top:40px;text-align:center"><h2>Tebrikler! 🎉</h2><p>Tüm kelimeleri öğrendin.</p><button class="btn y" style="margin-top:12px" id="rs">Baştan başla</button></div>`;$("#rs").onclick=()=>{P.known=[];save();card()};return}
+ cur=p[Math.floor(Math.random()*p.length)];
+ $("#stage").innerHTML=`<div class="fc" id="fc"><div class="in"><div class="face f1"><div class="big">${cur.en}</div></div><div class="face f2"><div class="big">${cur.tr}</div><div class="ex">“${cur.ex}”</div></div></div></div>`;
+ const el=$("#fc");let x0=0,dx=0,drag=false;
+ el.onpointerdown=e=>{drag=true;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.style.transition="none"};
+ el.onpointermove=e=>{if(!drag)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+ el.onpointerup=()=>{drag=false;el.style.transition="transform .3s,opacity .3s";if(Math.abs(dx)>90)fly(dx>0);else if(Math.abs(dx)<6)el.classList.toggle("flip");else el.style.transform=""};
+ speak(cur.en)}
+function fly(ok){const el=$("#fc");if(!el)return;el.style.transition="transform .3s,opacity .3s";el.style.transform=`translateX(${ok?500:-500}px) rotate(${ok?25:-25}deg)`;el.style.opacity=0;
+ setTimeout(()=>{if(ok){P.known.push(cur.en);add(1,10)}card()},260)}
+$("#yes").onclick=()=>fly(true);$("#no").onclick=()=>fly(false);$("#sp").onclick=()=>cur&&speak(cur.en+". "+cur.ex);
+
+// WRITE
+let wc=null;
+function wnext(){wc=W[Math.floor(Math.random()*W.length)];$("#wq").textContent=wc.tr;$("#wa").value="";$("#wm").textContent="";$("#wa").className=""}
+$("#wc").onclick=()=>{const ok=$("#wa").value.trim().toLowerCase()==wc.en;$("#wm").textContent=ok?"Doğru! +5 ⭐":"Olmadı. Tekrar dene.";$("#wm").style.color=ok?"var(--ok)":"var(--no)";if(ok){P.xp+=5;add(1,5);speak(wc.en);setTimeout(wnext,900)}};
+$("#wh").onclick=()=>{$("#wm").style.color="var(--ac)";$("#wm").textContent="İpucu: "+wc.en[0]+" "+"_ ".repeat(wc.en.length-1)};
+$("#wa").onkeydown=e=>{if(e.key=="Enter")$("#wc").click()};
+
+// SENTENCE
+let sw=null,sel=[];
+function snext(){sw=W[Math.floor(Math.random()*W.length)];sel=[];$("#sq").textContent=`“${sw.en}” (${sw.tr}) ile cümle kur`;$("#sm").textContent="";drawS()}
+function drawS(){const words=sw.ex.split(" "),order=sw.sh||(sw.sh=[...words.keys()].sort(()=>Math.random()-.5));
+ $("#slot").innerHTML=sel.map(i=>`<button class="w" data-i="${i}" data-s="1">${words[i]}</button>`).join("");
+ $("#pool").innerHTML=order.filter(i=>!sel.includes(i)).map(i=>`<button class="w" data-i="${i}">${words[i]}</button>`).join("");
+ $$("#slot .w,#pool .w").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.dataset.s)sel=sel.filter(x=>x!=i);else sel.push(i);drawS();if(sel.length==words.length)chk()})}
+function chk(){const ok=sel.join()==[...sw.ex.split(" ").keys()].join();$("#slot").className="slot "+(ok?"good":"bad");$("#sm").textContent=ok?"Harika! +8 ⭐":"Sıra yanlış, sıfırlayıp dene.";$("#sm").style.color=ok?"var(--ok)":"var(--no)";if(ok){speak(sw.ex);add(1,8)}}
+$("#sr").onclick=()=>{sel=[];$("#slot").className="slot";$("#sm").textContent="";drawS()};
+$("#sn").onclick=()=>{sw.sh=null;$("#slot").className="slot";snext()};
+
+// RANK (diğer öğrenciler simülasyondur; gerçek kullanıcılar aynı tarayıcıdan eklenir)
+const BOTS=["Elif","Mert","Zeynep","Can","Deniz","Ada","Emre","Selin","Baran","Ece","Kaan","Defne","Onur","Naz","Arda","Mina","Tuna","Ceren","Yağız","Su","Berk","İpek","Toprak","Lale","Rüzgar","Pelin","Umut","Aylin","Kuzey","Duru"];
+const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const botDay=(n,o)=>hsh(n+today(o))%36;
+const sumP=(f,days)=>{let t=0;for(let i=0;i<days;i++)t+=f(i);return t};
+let curR="d";
+function board(r){const d={d:1,w:7,m:30}[r];const L=BOTS.map(n=>({n,v:sumP(i=>botDay(n,i),d),bot:1}));L.push({n:me,v:sumP(i=>P.log[today(i)]||0,d),me:1});return L.sort((a,b)=>b.v-a.v)}
+function rank(r){curR=r||"d";$$("[data-r]").forEach(b=>{b.className="btn"+(b.dataset.r==curR?"":" g");b.onclick=()=>rank(b.dataset.r)});
+ const L=board(curR);let top=L.slice(0,8);const mi=L.findIndex(x=>x.me);if(mi>7)top.push(L[mi]);
+ $("#rl").innerHTML=top.map(x=>{const i=L.indexOf(x);return `<div class="li ${x.me?"me":""}"><span class="rk">${i+1}</span><b>${x.n}${x.me?" (sen)":""}</b><span>${x.v} kelime</span></div>`}).join("")}
+
+// STATS
+function stats(){if(!P)return;const L=board("d"),mine=P.log[today()]||0,below=L.filter(x=>!x.me&&x.v<mine).length,pct=Math.round(below/(L.length-1)*100);
+ $("#pc").textContent="%"+pct;$("#pt").textContent=mine?`${mine} kelime çalıştın; sıralamada ${L.findIndex(x=>x.me)+1}. sıradasın.`:"Henüz bugün kelime çalışmadın. Bir kart çevir!";
+ const days=[...Array(7).keys()].reverse().map(o=>[new Date(today(o)).toLocaleDateString("tr",{weekday:"short"}),P.log[today(o)]||0]),mx=Math.max(5,...days.map(d=>d[1]));
+ $("#ch").innerHTML=days.map(d=>`<div><i style="height:${d[1]/mx*90}px"></i>${d[0]}<br><b style="color:var(--tx)">${d[1]}</b></div>`).join("");
+ $("#tot").textContent=`Toplam: ${P.known.length}/${W.length} kelime`;$("#tb").style.width=P.known.length/W.length*100+"%";
+ $("#mo").textContent=`Bu hafta ${sumP(i=>P.log[today(i)]||0,7)} · Bu ay ${sumP(i=>P.log[today(i)]||0,30)} çalışma`}
+
+// AUDIO BOOK
+$("#bs").innerHTML=Object.keys(STORIES).map(k=>`<option>${k}</option>`).join("");
+let playing=false,si=0,sents=[];
+function loadS(){sents=STORIES[$("#bs").value].match(/[^.?!]+[.?!]/g).map(s=>s.trim());$("#st").innerHTML=sents.map((s,i)=>`<p id="s${i}">${s}</p>`).join("")}
+function playS(){if(!playing||si>=sents.length){playing=false;$("#bp").textContent="▶ Oynat";si=0;return}
+ $$(".story p").forEach(p=>p.classList.remove("on"));$("#s"+si).classList.add("on");speak(sents[si],+$("#bsp").value,()=>{if(playing){si++;playS()}})}
+$("#bp").onclick=()=>{if(playing){playing=false;speechSynthesis.cancel();$("#bp").textContent="▶ Devam";return}playing=true;$("#bp").textContent="⏸ Duraklat";playS()};
+$("#bx").onclick=()=>{playing=false;si=0;speechSynthesis.cancel();$("#bp").textContent="▶ Oynat";$$(".story p").forEach(p=>p.classList.remove("on"))};
+$("#bs").onchange=()=>{$("#bx").click();loadS()};loadS();
+
+const s=DB.get("lg_session",null);if(s&&users[s])start(s);
+</script>
+</body>
+</html>
